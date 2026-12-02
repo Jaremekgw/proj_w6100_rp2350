@@ -26,7 +26,7 @@ The `add_subdirectory(...)` entries in the root `CMakeLists.txt` determine which
 | `w6100/tree_ws2815/` | 192.168.14.{226,227} | Notice |
 | `w6100/stairs_ws2815/` | 192.168.14.225 | Notice |
 | `w6100/ceiling_ms/` | 192.168.14.224 | Notice |
-| `w6100/free3/` | 192.168.14.223 | Notice |
+| `w6100/wall_ld/` | 192.168.14.223 | Notice |
 | `w6100/free2/` | 192.168.14.222 | Notice |
 | `w6100/free1/` | 192.168.14.221 | Notice |
 | `pico2w/wash_roof/` | 192.168.14.141 (DHCP) | Notice |
@@ -101,12 +101,16 @@ For `w6100_partitions4.json` is additional 'data' partition
 2. From the repository root, convert the partition definition to UF2:
 
    ```bash
+   # only if needed
    sudo picotool partition create w6100_partitions.json w6100_part.uf2
    ```
 
 3. Load the partition table and reboot the board:
 
    ```bash
+   # sometimes needed
+   sudo picotool erase
+   
    sudo picotool load w6100_part.uf2
    sudo picotool reboot
    ```
