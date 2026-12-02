@@ -2,8 +2,12 @@
 # Send structured data
 #
 # Usage:
+#  $ cd ~/project/pico2/proj_w6100_rp2350
+#  $ source .venv/bin/activate
 #  $ python3 foxglove_bridge.py 192.168.14.228
 #
+# On client in web browser open page:
+#  ws://192.168.1.11:8765
 
 import argparse
 import socket
