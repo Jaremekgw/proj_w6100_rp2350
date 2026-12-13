@@ -14,6 +14,7 @@ static uint32_t s_sequence, s_points, s_tracks, s_area[4], s_bad_payload, s_udp_
 static uint32_t s_last_target_ms, s_last_cloud_ms;
 static bool s_have_target, s_have_cloud;
 static int32_t s_sensitivity = -1, s_speed = -1, s_delay = -1;
+static uint32_t s_sensitivity_reports, s_speed_reports;
 static struct { float x, y, z; int32_t doppler, id; } s_target[4];
 static uint8_t s_start_step;
 static uint32_t s_next_start;
@@ -70,8 +71,8 @@ static void on_frame(const uint8_t *frame, size_t len)
         uint32_t value = n == 1 ? p[0] : u32le(p);
         if (value <= INT32_MAX) {
             if (type == 0x0a0d) s_delay = (int32_t)value;
-            else if (type == 0x0a0e) s_sensitivity = (int32_t)value;
-            else s_speed = (int32_t)value;
+            else if (type == 0x0a0e) { s_sensitivity = (int32_t)value; ++s_sensitivity_reports; }
+            else { s_speed = (int32_t)value; ++s_speed_reports; }
         }
     }
     /* Keep exact TF frames, including reports not decoded here, for the bridge. */
@@ -106,6 +107,12 @@ void ld6003d_api_request_areas(void)
         ld6003d_drv_control(0x02);
         requested = true; last = now;
     }
+}
+
+void ld6003d_api_get_settings(ld6003d_settings_t *out)
+{
+    if (!out) return;
+    *out = (ld6003d_settings_t){s_sensitivity, s_speed, s_sensitivity_reports, s_speed_reports};
 }
 
 static void append(char *s, size_t cap, size_t *pos, const char *fmt, ...)

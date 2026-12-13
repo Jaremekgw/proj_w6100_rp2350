@@ -7,7 +7,7 @@ not yet been tested on the board.
 
 ## Wiring and power
 
-The current configuration uses UART0 AUX: GP15 receives the sensor TX and GP14
+The current configuration uses UART0: GP1 receives the sensor TX and GP0
 transmits to its RX. Connect common ground and verify the actual board pinout
 and sensor I/O levels before wiring. UART is 115200 8N1, no flow control; USB
 stdio is enabled, UART stdio disabled. The LD6003D datasheet specifies a
@@ -52,9 +52,12 @@ radar speed fast         # also slow / medium
 radar delay
 ```
 
-A successful send is **not** a sensor acknowledgement. After a read command,
-use `radar status` to inspect the received sensitivity/speed (0 low/slow,
-1 medium, 2 high/fast; -1 means no report yet). The displayed counts are the
+Sensitivity and speed read commands wait asynchronously for a new sensor report
+and print its value and label, or a timeout after 2 seconds. The TF reports do
+not include a request ID, so an unsolicited report of the same type cannot be
+distinguished from a reply. Other successful sends are **not** sensor acknowledgements.
+`radar status` also shows the latest settings (0 low/slow, 1 medium, 2 high/fast;
+-1 means no report yet). The displayed counts are the
 last reports; their age is shown in milliseconds. They do not imply current
 presence after communication stops. The ring-drop counter excludes hardware
 FIFO overruns during long interrupt-disabled periods.
@@ -99,6 +102,7 @@ UART FIFO/ring overruns. Monitor `radar status` and test with the real hardware.
 
 ```sh
 cmake --build build --target wall_ld
+cc -std=c11 -Wall -Wextra -Werror -Iwall_ld/tests/stubs -Iwall_ld -Icommon/network wall_ld/ld6003d_cli.c wall_ld/tests/test_ld6003d_cli.c -o /tmp/test-ld6003-cli && /tmp/test-ld6003-cli
 cc -std=c11 -Wall -Wextra -Werror -Iwall_ld wall_ld/ld6003d_parser.c wall_ld/tests/test_ld6003d_parser.c -o /tmp/test-ld6003 && /tmp/test-ld6003
 .venv-wall-foxglove/bin/python -m unittest discover -s wall_ld/tests -p test_ld6003d_udp.py -v
 ```

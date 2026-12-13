@@ -103,6 +103,7 @@ uint8_t cli_buf_rx[CLI_BUF_RX_SIZE];
 
 void telnet_greeting(uint8_t sn, const uint8_t *client_ip) {
     char msg[320];
+    ld6003d_cli_reset();
 
     snprintf(msg, sizeof(msg), cli_greeting, PROJECT_NAME, FW_VERSION,
         client_ip[0], client_ip[1], client_ip[2], client_ip[3]);
@@ -227,13 +228,13 @@ void cmd_config_set_dns(uint8_t *dns) {
 
     else if (strcmp(cmd, "diag0") == 0) {
         char test_msg[64];
-        print_uart_gpio_config(uart0, 15, 14);
+        print_uart_gpio_config(uart0, LD6003D_UART_TX_PIN, LD6003D_UART_RX_PIN);
         snprintf(test_msg, sizeof(test_msg), "Show UART0 GPIO config.\r\n");
         cli_flush(sn, test_msg);
     }
     else if (strcmp(cmd, "diag1") == 0) {
         char test_msg[64];
-        print_uart_gpio_config(uart1, 15, 14);
+        print_uart_gpio_config(uart1, LD6003D_UART_TX_PIN, LD6003D_UART_RX_PIN);
         snprintf(test_msg, sizeof(test_msg), "Show UART1 GPIO config.\r\n");
         cli_flush(sn, test_msg);
     }

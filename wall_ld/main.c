@@ -23,6 +23,7 @@
 #include <stdio.h>
 #include "telnet.h"
 #include "ld6003d_drv.h"
+#include "ld6003d_cli.h"
 #include "dbg_api.h"
 
 
@@ -129,6 +130,7 @@ int main() {
 
         // Drain the radar UART, then publish the latest complete frame.
         ld6003d_drv_poll();
+        ld6003d_cli_poll();
         ld6003d_api_poll();
 
         // Manage ws2815 loop control

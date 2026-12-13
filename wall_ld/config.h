@@ -195,8 +195,8 @@
 
 // LD6003D UART: check board pin availability and logic levels before wiring.
 #define LD6003D_UART_INST    uart0
-#define LD6003D_UART_FUNC    GPIO_FUNC_UART_AUX
-#define LD6003D_UART_RX_PIN  15  // GP15 <- sensor TX
-#define LD6003D_UART_TX_PIN  14  // GP14 -> sensor RX
+#define LD6003D_UART_FUNC    GPIO_FUNC_UART
+#define LD6003D_UART_RX_PIN  1   // GP1 <- sensor TX
+#define LD6003D_UART_TX_PIN  0   // GP0 -> sensor RX
 #define LD6003D_BAUDRATE 115200  // 8N1, no flow control
 
